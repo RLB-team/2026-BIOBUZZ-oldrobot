@@ -44,7 +44,7 @@ public class RightAuto extends RobotConfig
 
          sleep(7_000); // Outtake has to stabilize.
 
-         Debug.print(-outtake.getVelocity(), 0, 0);
+         Debug.print(-outtake.getVelocity(), intakeWebcam);
          Outtake.indexIfFlywheelReady(-outtake.getVelocity());
 
          sleep(5_000);

@@ -1,19 +1,20 @@
 package org.firstinspires.ftc.teamcode.TeleOp.OpModes;
 
-import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.DriveConsts.*;
-import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.RuntimeConsts.*;
-import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.OuttakeConsts.*;
+import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.DriveConsts.DRIVE_TURN_BIAS;
+import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.DriveConsts.DRIVE_X_BIAS;
+import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.DriveConsts.DRIVE_Y_BIAS;
+import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.OuttakeConsts.SHOOT_RPM;
+import static org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.RuntimeConsts.RUN_TELEMETRY;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.TeleOp.RobotConfig;
-import org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.TransferConsts.*;
+import org.firstinspires.ftc.teamcode.TeleOp.SubsystemConsts.TransferConsts.transferStates;
 
-@TeleOp(name="Main OpMode")
-public final class Main extends RobotConfig
+@TeleOp(name="New OpMode (for outtake testing)")
+public final class NewOpMode extends RobotConfig
 {
    @Override
    public void runOpMode()
@@ -22,7 +23,6 @@ public final class Main extends RobotConfig
 
       final var timer = new ElapsedTime();
 
-      double motorMax = 1;
       var transferState = transferStates.IDLE;
 
       waitForStart();
@@ -41,12 +41,11 @@ public final class Main extends RobotConfig
          }
 
          final double outtakeVelocity = -outtake.getVelocity();
-         final double intakeCurrent   =  intaker.motorEx.getCurrent(CurrentUnit.AMPS);
-         final double sysVoltage      =  battery.getVoltage();
+         final double intakeCurrent   = intaker.motorEx.getCurrent(CurrentUnit.AMPS);
 
-         final double driveX  = Range.clip(gamepad1.left_stick_x,  -motorMax, motorMax) * DRIVE_X_BIAS;
-         final double driveY  = Range.clip(gamepad1.left_stick_y,  -motorMax, motorMax) * DRIVE_Y_BIAS;
-         final double driveRx = Range.clip(gamepad1.right_stick_x, -motorMax, motorMax) * DRIVE_TURN_BIAS;
+         final double driveX  = gamepad1.left_stick_x  * DRIVE_X_BIAS;
+         final double driveY  = gamepad1.left_stick_y  * DRIVE_Y_BIAS;
+         final double driveRx = gamepad1.right_stick_x * DRIVE_TURN_BIAS;
 
          // --- Drive ---
          Drive.driveRobotCentric(driveX, driveY, driveRx);
@@ -66,20 +65,17 @@ public final class Main extends RobotConfig
 
          // --- Outtake ---
          if (gamepad1.left_trigger != 0) {
-            Outtake.run(SHOOT_RPM);
+            Outtake.runDouble(SHOOT_RPM);
             transferState = transferStates.SHOOTING;
          } else {
-            Outtake.stop();
+            Outtake.stopDouble();
             transferState = transferStates.IDLE;
          }
          Outtake.indexIfFlywheelReady(outtakeVelocity);
 
          // --- Telemetry and Logging ---
-         if (RUN_TELEMETRY_LOGGER) {
-            motorMax = Debug.log(sysVoltage, loopTimeMilliseconds, loopTimeHz);
-         }
          if (RUN_TELEMETRY) {
-            Debug.print(outtakeVelocity, loopTimeHz, intakeCurrent);
+            Debug.print(outtakeVelocity, intakeWebcam, loopTimeHz, intakeCurrent);
          }
       }
    }

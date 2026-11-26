@@ -8,13 +8,14 @@ import com.arcrobotics.ftclib.hardware.motors.MotorEx;
 
 public final class Outtake
 {
-   private final MotorEx outtake, indexer, intaker;
+   private final MotorEx innerOuttake, outtake, indexer, intaker;
    private final ServoEx indexerGate;
 
-   public Outtake(final MotorEx outtake, final MotorEx indexer,
+   public Outtake(final MotorEx innerOuttake, final MotorEx outtake, final MotorEx indexer,
                   final MotorEx intaker, final ServoEx indexerGate)
    {
       this.outtake = outtake;
+      this.innerOuttake = innerOuttake;
       this.indexer = indexer;
       this.intaker = intaker;
       this.indexerGate = indexerGate;
@@ -26,10 +27,23 @@ public final class Outtake
       outtake.motorEx.setVelocity(-speed);
    }
 
+   /// Runs outtake at a desired speed.
+   public void runDouble(double speed)
+   {
+      outtake.motorEx.setVelocity(-speed);
+      innerOuttake.motorEx.setVelocity(speed);
+   }
+
    /// Stops outtake.
    public void stop()
    {
       outtake.motorEx.setVelocity(0);
+   }
+
+   public void stopDouble()
+   {
+      outtake.motorEx.setVelocity(0);
+      innerOuttake.motorEx.setVelocity(0);
    }
 
    /// Opens indexer gate if provided outtake RPM is within threshold

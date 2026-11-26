@@ -34,7 +34,7 @@ public class StraightShootAuto extends RobotConfig
          sleep(5_000);
 
          Outtake.indexIfFlywheelReady(-outtake.getVelocity());
-         Debug.print(-outtake.getVelocity(), 0, 0);
+         Debug.print(-outtake.getVelocity(), intakeWebcam);
 
          sleep(5_000);
 

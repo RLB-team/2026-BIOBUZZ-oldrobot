@@ -40,16 +40,16 @@ public class LeftAuto extends RobotConfig
          frontRight.motorEx.setPower(0);
          backLeft.motorEx.setPower(0);
          backRight.motorEx.setPower(0);
-         Debug.print(-outtake.getVelocity(), 0, 0);
+         Debug.print(-outtake.getVelocity(), intakeWebcam);
 
          sleep(7_000); // Outtake has to stabilize.
 
-         Debug.print(-outtake.getVelocity(), 0, 0);
+         Debug.print(-outtake.getVelocity(), intakeWebcam);
          Outtake.indexIfFlywheelReady(-outtake.getVelocity());
 
          sleep(10_000);
 
-         Debug.print(-outtake.getVelocity(), 0, 0);
+         Debug.print(-outtake.getVelocity(), intakeWebcam);
          Outtake.indexIfFlywheelReady(0);
          Outtake.stop();
          frontLeft.motorEx.setPower(-0.5);
